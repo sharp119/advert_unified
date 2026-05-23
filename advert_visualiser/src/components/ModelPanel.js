@@ -29,6 +29,33 @@ const ModelPanel = () => {
             category: 'Objects',
             size: '512 KB',
             icon: '✏️'
+          }, 
+          {
+            id: 'm1',
+            name: 'm1',
+            filename: 'm1.glb',
+            description: 'A simple pencil model for AR placement',
+            category: 'Objects',
+            size: '512 KB',
+            icon: '✏️'
+          },
+          {
+            id: 'm2',
+            name: 'm2',
+            filename: 'm2.glb',
+            description: 'A simple pencil model for AR placement',
+            category: 'Objects',
+            size: '512 KB',
+            icon: '✏️'
+          },
+          {
+            id: 'm3',
+            name: 'm3',
+            filename: 'm3.glb',
+            description: 'A simple pencil model for AR placement',
+            category: 'Objects',
+            size: '512 KB',
+            icon: '✏️'
           }
         ];
 
@@ -47,7 +74,7 @@ const ModelPanel = () => {
   }, []);
 
   const getModelUrl = (filename) => {
-    return `http://192.168.1.4:3000/models/${filename}`;
+    return `http://192.168.70.93:3000/models/${filename}`;
   };
 
   const handleModelClick = (model) => {

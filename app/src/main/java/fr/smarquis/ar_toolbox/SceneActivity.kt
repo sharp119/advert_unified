@@ -96,7 +96,7 @@ class SceneActivity : ArActivity<ActivitySceneBinding>(ActivitySceneBinding::inf
     private var drawing: Drawing? = null
 
     lateinit var webSocketManager: WebSocketManager
-    private val WEBSOCKET_SERVER_URL = "ws://192.168.1.4:8080" // Default for emulator
+    private val WEBSOCKET_SERVER_URL = "ws://192.168.70.93:8080" // Default for emulator
     
     // Mode tracking (anchor or viewer)
     private var appMode: String = "anchor" // default to anchor mode
@@ -721,7 +721,7 @@ class SceneActivity : ArActivity<ActivitySceneBinding>(ActivitySceneBinding::inf
         val newAnchor = session.createAnchor(newPose)
         
         // Create new Link node with campsite URL
-        val campsiteUri = "http://192.168.1.4:3000/models/camp_site.glb".toUri()
+        val campsiteUri = "http://192.168.70.81:3000/models/camp_site.glb".toUri()
         val campsiteNode = Link(this, campsiteUri, coordinator, settings)
         
         // Attach to scene at exact same location
@@ -771,7 +771,7 @@ class SceneActivity : ArActivity<ActivitySceneBinding>(ActivitySceneBinding::inf
             Measure::class -> Measure(this, params.materialProperties!!, coordinator, settings)
             Link::class -> {
                 // For Link nodes, replace with campsite model from localhost
-                val campsiteUri = "http://192.168.1.4:3000/models/camp_fire.glb".toUri()
+                val campsiteUri = "http://192.168.70.93:3000/models/camp_fire.glb".toUri()
                 println("🏕️ Recreating Link with campsite model: $campsiteUri")
                 Link(this, campsiteUri, coordinator, settings)
             }
@@ -1068,7 +1068,7 @@ class SceneActivity : ArActivity<ActivitySceneBinding>(ActivitySceneBinding::inf
      */
     private fun fetchMappingJson(): List<NodeMapping> {
         return try {
-            val url = java.net.URL("http://192.168.1.4:3000/api/mappings")
+            val url = java.net.URL("http://192.168.70.93:3000/api/mappings")
             val connection = url.openConnection() as java.net.HttpURLConnection
             connection.requestMethod = "GET"
             connection.connectTimeout = 5000
